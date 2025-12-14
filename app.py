@@ -14,17 +14,18 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
 db = SQLAlchemy(app)
 
 # Data Class ~ Row of data
-class MyTask(db.model):
-    id = db.column(db.integer, primary_key = True)
-    content = db.column(db.string(100), nullable = False)
-    completed = db.column(db.integer, default = 0)
-    created = db.column(db.DateTime, default = datetime.utcnow)
+class MyTask(db.Model):
+    id = db.Column(db.Integer, primary_key = True)
+    content = db.Column(db.String(100), nullable = False)
+    completed = db.Column(db.Integer, default = 0)
+    created = db.Column(db.DateTime, default = datetime.utcnow)
 
     def __repr__(self) -> str:
         return f"Task {self.id}"
 
 # Routes to Webpages
-@app.route("/")
+# Home Page
+@app.route("/", methods = ["POST", "GET"])
 def index():
     return render_template("index.html")
 
