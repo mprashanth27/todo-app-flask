@@ -54,8 +54,20 @@ def delete(id:int):
     except Exception as e:
         return f"ERROR:{e}"
     
-
-
+# Edit an item
+@app.route("/edit/<int:id>", methods = ["GET", "POST"])
+def edit(id:int):
+    task = MyTask.query.get_or_404(id)
+    if request.method == "POST":
+        task.content = request.form['content']
+        try:
+            db.session.commit()
+            return redirect("/")
+        except Exception as e:
+            print(f"ERROR:{e}")
+            return f"ERROR:{e}"
+    else:
+        return "Home"
 
 if __name__ in "__main__":
     with app.app_context():
