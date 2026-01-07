@@ -8,8 +8,7 @@ $title-color: #835603;
 $bg_color: wheat;
 
 body {
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow',
-    Arial, sans-serif;
+    font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
     background-color: $bg_color;
@@ -32,21 +31,20 @@ body {
         color: #666;
     }
 
-    table{
+    table {
         width: 100%;
         margin-top: 20px;
         border-collapse: collapse;
 
         th,
-        td {
-            padding: 10px;
-            border: 1px solid #ccc;
-            
-            th {
-                background-color: #f0f0f0;
-                color: #333;
-            }
-        }
+		td {
+			padding: 10px;
+			border: 1px solid #ccc;
+
+			th {
+				background-color: #f0f0f0;
+				color: #333;
+			}
     }
 
     a{

@@ -1,5 +1,5 @@
 body {
-  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
   background-color: wheat;
@@ -30,10 +30,13 @@ body {
   padding: 10px;
   border: 1px solid #ccc;
 }
-.content table th th,
-.content table td th {
+.content table th {
   background-color: #f0f0f0;
   color: #333;
+  font-weight: bold;
+}
+.content table td {
+  font-weight: normal;
 }
 .content a {
   display: inline-block;
