@@ -10,6 +10,8 @@ Scss(app)
 
 # configure the SQLite database, relative to the app instance folder
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
+# improve performance by disabling event tracking for SQLAlchemy's session management
+app.config["SQLALCHEMY_TRACK_MODIFICATION"] = False
 # initialize the app with the extension
 db = SQLAlchemy(app)
 
@@ -22,6 +24,9 @@ class MyTask(db.Model):
 
     def __repr__(self) -> str:
         return f"Task {self.id}"
+
+with app.app_context():
+    db.create_all()
 
 # Routes to Webpages
 # Home Page
@@ -69,8 +74,5 @@ def edit(id:int):
     else:
         return render_template("edit.html", task = task)
 
-if __name__ in "__main__":
-    with app.app_context():
-        db.create_all()
-    
+if __name__ == "__main__":
     app.run(debug=True)
