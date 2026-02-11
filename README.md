@@ -18,3 +18,5 @@ A simple CRUD (Create, Read, Update, Delete) to‑do list web application built 
 - Flask‑SCSS or Live Sass Compiler (VS Code)
 - HTML / Jinja2 templates
 - SCSS → compiled to `styles.css`
+
+<img width="916" height="488" alt="image" src="https://github.com/user-attachments/assets/b07a9fea-e6c1-4806-995a-5e72b5c7815d" />
